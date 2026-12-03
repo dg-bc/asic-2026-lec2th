@@ -25,7 +25,7 @@ run: sim
 build:
 	@mkdir -p $(BUILD_DIR)
 	+$(VERILATOR) --binary --trace $(FLAGS) $(VFLAGS) \
-		-j $(JOBS) --Mdir $(BUILD_DIR) -o sim $(SRCS)
+		-j $(JOBS) $(SRCS) --Mdir $(BUILD_DIR) -o sim 
 
 sim: build
 	./$(BUILD_DIR)/sim $(ARGS)
